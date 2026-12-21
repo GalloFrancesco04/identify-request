@@ -27,11 +27,17 @@ async function ask(item) {
 async function answer({ uuid }, { user }) {
   const item = await fromUuid(uuid);
   if (!game.user.isGM || item?.system.identified !== false || !item.testUserPermission(user, "OWNER")) return false;
-  const text = (key, data) => foundry.utils.escapeHTML(game.i18n.format(`IDENTIFY_REQUEST.${key}`, data));
+  const escape = foundry.utils.escapeHTML;
+  const text = (key, data) => escape(game.i18n.format(`IDENTIFY_REQUEST.${key}`, data));
   const approved = await foundry.applications.api.DialogV2.confirm({
     window: { title: "IDENTIFY_REQUEST.Title", icon: "fa-solid fa-wand-sparkles" },
-    content: `<p>${text("Ask", { user: user.name, item: item.name, actor: item.actor?.name ?? "-" })}</p>
-      <p><strong>${text("RealName", { name: item._source.name })}</strong></p>`,
+    content: `<div style="display: flex; align-items: center; gap: 16px">
+      <img src="${escape(item.img)}" alt="" style="width: 100px; height: 100px; object-fit: contain; flex: none">
+      <div>
+        <p>${text("Ask", { user: user.name, item: item.name, actor: item.actor?.name ?? "-" })}</p>
+        <p><strong>${text("RealName", { name: item._source.name })}</strong></p>
+      </div>
+    </div>`,
     yes: { label: "IDENTIFY_REQUEST.Approve" },
     no: { label: "IDENTIFY_REQUEST.Refuse" },
   });
@@ -39,8 +45,31 @@ async function answer({ uuid }, { user }) {
   return !!approved;
 }
 
+const concealed = (item) => !game.user.isGM && item.system.identified === false;
+
 Hooks.once("init", () => {
   CONFIG.queries[QUERY] = answer;
+
+  // A player cannot use a concealed item: dnd5e then posts its card with the unidentified description
+  const Item5e = dnd5e.documents.Item5e.prototype;
+  const { get: canUse } = Object.getOwnPropertyDescriptor(Item5e, "canUse");
+  Object.defineProperty(Item5e, "canUse", {
+    configurable: true,
+    get() {
+      return !concealed(this) && canUse.call(this);
+    },
+  });
+
+  // Its inventory row shows no activities, bonuses, damage, properties or charges.
+  // The labels are display text only, and dnd5e rebuilds them whenever the item changes
+  const Sheet = dnd5e.applications.actor.BaseActorSheet.prototype;
+  const prepareItem = Sheet._prepareItem;
+  Sheet._prepareItem = function (item, ctx) {
+    if (!concealed(item)) return prepareItem.call(this, item, ctx);
+    item.labels = {};
+    prepareItem.call(this, item, ctx);
+    Object.assign(ctx, { activities: [], save: {}, uses: {} });
+  };
 });
 
 // Runs only for the user who makes the change. The item sheet sends its whole form, so drop just this field
