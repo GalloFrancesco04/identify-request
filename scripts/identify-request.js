@@ -47,18 +47,29 @@ async function answer({ uuid }, { user }) {
 
 const concealed = (item) => !game.user.isGM && item.system.identified === false;
 
+// On every client, so the GM and the player see the same numbers. A monster's own gear keeps working
+const dormant = (item) => item?.system.identified === false && !!item.actor?.hasPlayerOwner;
+
+function wrapGetter(prototype, name, fn) {
+  const { get } = Object.getOwnPropertyDescriptor(prototype, name);
+  Object.defineProperty(prototype, name, {
+    configurable: true,
+    get() {
+      return fn(this, () => get.call(this));
+    },
+  });
+}
+
 Hooks.once("init", () => {
   CONFIG.queries[QUERY] = answer;
 
   // A player cannot use a concealed item: dnd5e then posts its card with the unidentified description
   const Item5e = dnd5e.documents.Item5e.prototype;
-  const { get: canUse } = Object.getOwnPropertyDescriptor(Item5e, "canUse");
-  Object.defineProperty(Item5e, "canUse", {
-    configurable: true,
-    get() {
-      return !concealed(this) && canUse.call(this);
-    },
-  });
+  wrapGetter(Item5e, "canUse", (item, original) => !concealed(item) && original());
+
+  // A dormant item gives no magical bonus, no effects and no spells, as if it were not attuned
+  wrapGetter(Item5e, "areEffectsSuppressed", (item, original) => dormant(item) || original());
+  wrapGetter(dnd5e.dataModels.abstract.ItemDataModel.prototype, "magicAvailable", (data, original) => !dormant(data.parent) && original());
 
   // Its inventory row shows no activities, bonuses, damage, properties or charges.
   // The labels are display text only, and dnd5e rebuilds them whenever the item changes
