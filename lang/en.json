@@ -1,0 +1,15 @@
+{
+  "IDENTIFY_REQUEST": {
+    "Title": "Identify Request",
+    "Ask": "{user} asks to identify {item} ({actor}).",
+    "RealName": "Real name: {name}",
+    "Approve": "Approve",
+    "Refuse": "Refuse",
+    "Sent": "You asked the GM to identify {item}.",
+    "Approved": "The GM identified {item}.",
+    "Refused": "{item} remains a mystery.",
+    "NoAnswer": "The GM did not answer about {item}. You can ask again.",
+    "NoGM": "No GM is connected to identify {item}.",
+    "GMOnly": "Only the GM can make an item unidentified."
+  }
+}
