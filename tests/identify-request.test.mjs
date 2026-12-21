@@ -8,13 +8,22 @@ globalThis.Hooks = { once: (name, fn) => (hooks[name] = fn), on: (name, fn) => (
 globalThis.ui = { notifications: { info() {}, warn() {} } };
 const user = { isGM: false };
 globalThis.game = { user, users: { activeGM: { query: async (_, { uuid }) => asked.push(uuid) } } };
+class ItemDataModel {
+  get magicAvailable() {
+    return true;
+  }
+}
 class Item5e {
-  constructor(identified) {
-    this.system = { identified };
+  constructor(identified, hasPlayerOwner) {
+    this.system = Object.assign(new ItemDataModel(), { identified, parent: this });
+    this.actor = { hasPlayerOwner };
     this.labels = { modifier: "+9" };
   }
   get canUse() {
     return true;
+  }
+  get areEffectsSuppressed() {
+    return false;
   }
 }
 class BaseActorSheet {
@@ -23,7 +32,7 @@ class BaseActorSheet {
   }
 }
 globalThis.CONFIG = { queries: {} };
-globalThis.dnd5e = { documents: { Item5e }, applications: { actor: { BaseActorSheet } } };
+globalThis.dnd5e = { dataModels: { abstract: { ItemDataModel } }, documents: { Item5e }, applications: { actor: { BaseActorSheet } } };
 await import("../scripts/identify-request.js");
 hooks.init();
 
@@ -62,4 +71,16 @@ test("a player cannot use an unidentified item, nor read it from the inventory r
   assert.deepEqual(row(true, false), [true, 1, "+9", 20, 3]);
   assert.deepEqual(row(undefined, false), [true, 1, "+9", 20, 3]);
   assert.deepEqual(row(false, true), [true, 1, "+9", 20, 3]);
+});
+
+test("an unidentified item on a player's character is dormant, for the GM too", () => {
+  const state = (identified, hasPlayerOwner) => {
+    const item = new Item5e(identified, hasPlayerOwner);
+    return { magic: item.system.magicAvailable, effectsOff: item.areEffectsSuppressed };
+  };
+  for (user.isGM of [true, false]) {
+    assert.deepEqual(state(false, true), { magic: false, effectsOff: true });
+    assert.deepEqual(state(true, true), { magic: true, effectsOff: false });
+    assert.deepEqual(state(false, false), { magic: true, effectsOff: false });
+  }
 });

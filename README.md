@@ -5,13 +5,12 @@ A Foundry VTT module for the D&D 5e system. By default a player can identify any
 - The player uses **Identify** as usual, from the item sheet or the inventory menu
 - The GM sees who is asking, the item with its image and real name, and approves or refuses
 - Until then the player cannot use the item, weapons included, and its inventory row shows no activities, bonuses, damage or charges
+- On a player's character it is also dormant: its magical bonus, effects and spells do nothing until it is identified. Armor keeps its normal AC, and monsters keep the bonuses of their gear
 - Only the GM can identify an item, or make it unidentified again
 
 Requires Foundry VTT 14 and D&D 5e.
 
 ## Limits
-
-The passive effects and bonuses of an unidentified item still apply when it is equipped, so a change on the character sheet can give it away.
 
 Foundry sends an item's full data to the players who own it, so someone using the browser console can still read or change it. Keep real secrets out of the item.
 
