@@ -48,7 +48,8 @@ async function answer({ uuid }, { user }) {
 const concealed = (item) => !game.user.isGM && item.system.identified === false;
 
 // On every client, so the GM and the player see the same numbers. A monster's own gear keeps working
-const dormant = (item) => item?.system.identified === false && !!item.actor?.hasPlayerOwner;
+const dormant = (item) =>
+  item?.system.identified === false && !!item.actor?.hasPlayerOwner && game.settings.get("identify-request", "dormant");
 
 function wrapGetter(prototype, name, fn) {
   const { get } = Object.getOwnPropertyDescriptor(prototype, name);
@@ -62,6 +63,16 @@ function wrapGetter(prototype, name, fn) {
 
 Hooks.once("init", () => {
   CONFIG.queries[QUERY] = answer;
+
+  game.settings.register("identify-request", "dormant", {
+    name: "IDENTIFY_REQUEST.DormantName",
+    hint: "IDENTIFY_REQUEST.DormantHint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true,
+    requiresReload: true, // actors must be prepared again on every client
+  });
 
   // A player cannot use a concealed item: dnd5e then posts its card with the unidentified description
   const Item5e = dnd5e.documents.Item5e.prototype;
