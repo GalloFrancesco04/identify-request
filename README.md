@@ -9,7 +9,7 @@ Has it ever happened that a player (by total accident, of course, wink wink) ide
 ## How it works
 
 1. A player clicks **Identify** as usual, from the item sheet or the inventory menu.
-2. The GM sees who is asking, the item's image and its real name.
+2. The GM sees who is asking, the item's image and its real name. Clicking the image opens the item sheet.
 3. The GM approves, and the item is identified. Or refuses, and it stays a mystery.
 
 ## Until an item is identified

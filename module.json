@@ -2,7 +2,7 @@
   "id": "identify-request",
   "title": "Identify Request",
   "description": "A module that expands the D&D 5e identify feature.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "authors": [
     {
       "name": "Francesco Gallo",
@@ -35,5 +35,5 @@
   "bugs": "https://github.com/GalloFrancesco04/identify-request/issues",
   "license": "LICENSE",
   "manifest": "https://github.com/GalloFrancesco04/identify-request/releases/latest/download/module.json",
-  "download": "https://github.com/GalloFrancesco04/identify-request/releases/download/v1.0.0/identify-request.zip"
+  "download": "https://github.com/GalloFrancesco04/identify-request/releases/download/v1.1.0/identify-request.zip"
 }

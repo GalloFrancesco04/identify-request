@@ -89,3 +89,19 @@ test("an unidentified item on a player's character is dormant, for the GM too", 
   assert.deepEqual(state(false, true), { magic: true, effectsOff: false });
   settings.dormant = true;
 });
+
+test("clicking the image in the request opens the item sheet, and decides nothing", async () => {
+  user.isGM = true;
+  let opened = 0;
+  let updated = 0;
+  let dialog;
+  const item = { name: "Ring", _source: { name: "Ring of Mind Shielding" }, img: "ring.webp", system: { identified: false } };
+  Object.assign(item, { testUserPermission: () => true, update: () => updated++, sheet: { render: () => opened++ } });
+  globalThis.fromUuid = async () => item;
+  game.i18n = { format: (key) => key, localize: (key) => key };
+  const DialogV2 = { confirm: async (config) => ((dialog = config), config.actions.viewItem(), false) };
+  globalThis.foundry = { utils: { escapeHTML: (text) => text }, applications: { api: { DialogV2 } } };
+  assert.equal(await CONFIG.queries["identify-request.ask"]({ uuid: "Item.ring" }, { user: { name: "Alex" } }), false);
+  assert.match(dialog.content, /<button type="button" data-action="viewItem"/);
+  assert.deepEqual([opened, updated], [1, 0]);
+});
