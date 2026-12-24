@@ -4,7 +4,7 @@
 
 Has it ever happened that a player (by total accident, of course, wink wink) identified an item that you meant to keep secret until they got it properly identified? Identify Request solves exactly this problem: it hides the item's capabilities and description until the item is identified, and sends an explicit request to the GM for it.
 
-<img src="docs/gm-request.png" alt="The GM's window: Alex asks to identify Blackened Sword, with the real name Flame Tongue and the buttons Approve and Refuse" width="400">
+<img src="docs/demo.gif" alt="A player asks to identify Blackened Sword, the GM approves, and the player sees it is a Flame Tongue Longsword">
 
 ## How it works
 
@@ -14,11 +14,9 @@ Has it ever happened that a player (by total accident, of course, wink wink) ide
 
 ## Until an item is identified
 
-| | |
-|---|---|
-| **Hidden** | The player's inventory shows no activities, bonuses, damage or charges |
-| **Unusable** | The player cannot use the item, weapons included |
-| **Dormant** | On player characters, its magical bonus, effects and spells do nothing. Armor keeps its normal AC, and monsters keep the bonuses of their gear |
+- **Hidden:** the player's inventory shows no activities, bonuses, damage or charges.
+- **Unusable:** the player cannot use the item, weapons included.
+- **Dormant:** on player characters, its magical bonus, effects and spells do nothing. Armor keeps its normal AC, and monsters keep the bonuses of their gear.
 
 Only the GM can identify an item, or make it unidentified again.
 
