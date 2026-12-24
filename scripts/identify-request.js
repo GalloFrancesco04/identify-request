@@ -32,12 +32,16 @@ async function answer({ uuid }, { user }) {
   const approved = await foundry.applications.api.DialogV2.confirm({
     window: { title: "IDENTIFY_REQUEST.Title", icon: "fa-solid fa-wand-sparkles" },
     content: `<div style="display: flex; align-items: center; gap: 16px">
-      <img src="${escape(item.img)}" alt="" style="width: 100px; height: 100px; object-fit: contain; flex: none">
+      <button type="button" data-action="viewItem" data-tooltip aria-label="${escape(game.i18n.localize("DND5E.ItemView"))}"
+        style="width: 100px; height: 100px; padding: 0; flex: none">
+        <img src="${escape(item.img)}" alt="" style="width: 100%; height: 100%; object-fit: contain; border: none">
+      </button>
       <div>
         <p>${text("Ask", { user: user.name, item: item.name, actor: item.actor?.name ?? "-" })}</p>
         <p><strong>${text("RealName", { name: item._source.name })}</strong></p>
       </div>
     </div>`,
+    actions: { viewItem: () => item.sheet.render({ force: true }) },
     yes: { label: "IDENTIFY_REQUEST.Approve" },
     no: { label: "IDENTIFY_REQUEST.Refuse" },
   });
