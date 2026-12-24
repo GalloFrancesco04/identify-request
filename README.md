@@ -46,6 +46,8 @@ Foundry sends an item's full data to the players who own it, so someone using th
 
 There is no build step. Run the tests with `node --test`.
 
+Publishing a GitHub release with `module.json` and `identify-request.zip` attached also publishes it on foundryvtt.com.
+
 Found a bug? [Open an issue](https://github.com/GalloFrancesco04/identify-request/issues) with your Foundry and D&D 5e versions.
 
 ## License
