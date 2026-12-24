@@ -2,7 +2,7 @@
   "id": "identify-request",
   "title": "Identify Request",
   "description": "Players ask to identify an item, and the GM approves or refuses.",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "authors": [
     {
       "name": "Francesco Gallo",
@@ -17,7 +17,11 @@
     "systems": [
       {
         "id": "dnd5e",
-        "type": "system"
+        "type": "system",
+        "compatibility": {
+          "minimum": "6.1.2",
+          "verified": "6.1.2"
+        }
       }
     ]
   },
@@ -27,5 +31,8 @@
   "languages": [
     { "lang": "en", "name": "English", "path": "lang/en.json" }
   ],
-  "url": "https://github.com/GalloFrancesco04/identify-request"
+  "url": "https://github.com/GalloFrancesco04/identify-request",
+  "license": "LICENSE",
+  "manifest": "https://github.com/GalloFrancesco04/identify-request/releases/latest/download/module.json",
+  "download": "https://github.com/GalloFrancesco04/identify-request/releases/download/v1.0.0/identify-request.zip"
 }

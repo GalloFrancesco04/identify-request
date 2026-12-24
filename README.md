@@ -8,7 +8,7 @@ A Foundry VTT module for the D&D 5e system. By default a player can identify any
 - On a player's character it is also dormant: its magical bonus, effects and spells do nothing until it is identified. Armor keeps its normal AC, and monsters keep the bonuses of their gear
 - Only the GM can identify an item, or make it unidentified again
 
-Requires Foundry VTT 14 and D&D 5e.
+Requires Foundry VTT 14 and D&D 5e 6.1.2 or later.
 
 ## Limits
 
@@ -16,10 +16,10 @@ Foundry sends an item's full data to the players who own it, so someone using th
 
 ## Installation
 
-The repository is private. Clone it into the Foundry modules folder and update it with `git pull`:
+In Foundry, open **Add-on Modules**, choose **Install Module** and paste this manifest URL:
 
 ```
-git clone https://github.com/GalloFrancesco04/identify-request.git
+https://github.com/GalloFrancesco04/identify-request/releases/latest/download/module.json
 ```
 
 ## Tests
@@ -27,3 +27,7 @@ git clone https://github.com/GalloFrancesco04/identify-request.git
 ```
 node --test
 ```
+
+## License
+
+[MIT](LICENSE)
