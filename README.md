@@ -1,18 +1,26 @@
 # Identify Request
 
-A Foundry VTT module for the D&D 5e system. By default a player can identify any item they own. With this module, the same buttons ask the GM instead.
+**A module that expands the D&D 5e identify feature.**
 
-- The player uses **Identify** as usual, from the item sheet or the inventory menu
-- The GM sees who is asking, the item with its image and real name, and approves or refuses
-- Until then the player cannot use the item, weapons included, and its inventory row shows no activities, bonuses, damage or charges
-- On a player's character it is also dormant: its magical bonus, effects and spells do nothing until it is identified. Armor keeps its normal AC, and monsters keep the bonuses of their gear. A module setting, on by default, turns this part off
-- Only the GM can identify an item, or make it unidentified again
+Has it ever happened that a player (by total accident, of course, wink wink) identified an item that you meant to keep secret until they got it properly identified? Identify Request solves exactly this problem: it hides the item's capabilities and description until the item is identified, and sends an explicit request to the GM for it.
 
-Requires Foundry VTT 14 and D&D 5e 6.1.2 or later.
+<img src="docs/gm-request.png" alt="The GM's window: Alex asks to identify Blackened Sword, with the real name Flame Tongue and the buttons Approve and Refuse" width="400">
 
-## Limits
+## How it works
 
-Foundry sends an item's full data to the players who own it, so someone using the browser console can still read or change it. Keep real secrets out of the item.
+1. A player clicks **Identify** as usual, from the item sheet or the inventory menu.
+2. The GM sees who is asking, the item's image and its real name.
+3. The GM approves, and the item is identified. Or refuses, and it stays a mystery.
+
+## Until an item is identified
+
+| | |
+|---|---|
+| **Hidden** | The player's inventory shows no activities, bonuses, damage or charges |
+| **Unusable** | The player cannot use the item, weapons included |
+| **Dormant** | On player characters, its magical bonus, effects and spells do nothing. Armor keeps its normal AC, and monsters keep the bonuses of their gear |
+
+Only the GM can identify an item, or make it unidentified again.
 
 ## Installation
 
@@ -22,11 +30,23 @@ In Foundry, open **Add-on Modules**, choose **Install Module** and paste this ma
 https://github.com/GalloFrancesco04/identify-request/releases/latest/download/module.json
 ```
 
-## Tests
+Requires Foundry VTT 14 and D&D 5e 6.1.2 or later.
 
-```
-node --test
-```
+## Settings
+
+| Setting | Default | |
+|---|---|---|
+| Unidentified magic does nothing | On | Turn it off if unidentified items should keep their magical bonus, effects and spells |
+
+## Limits
+
+Foundry sends an item's full data to the players who own it, so someone using the browser console can still read or change it. Keep real secrets out of the item.
+
+## Development
+
+There is no build step. Run the tests with `node --test`.
+
+Found a bug? [Open an issue](https://github.com/GalloFrancesco04/identify-request/issues) with your Foundry and D&D 5e versions.
 
 ## License
 
