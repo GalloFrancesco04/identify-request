@@ -10,6 +10,8 @@
     "Refused": "{item} remains a mystery.",
     "NoAnswer": "The GM did not answer about {item}. You can ask again.",
     "NoGM": "No GM is connected to identify {item}.",
-    "GMOnly": "Only the GM can make an item unidentified."
+    "GMOnly": "Only the GM can make an item unidentified.",
+    "DormantName": "Unidentified magic does nothing",
+    "DormantHint": "On player characters, an unidentified item gives no magical bonus, effects or spells until it is identified."
   }
 }

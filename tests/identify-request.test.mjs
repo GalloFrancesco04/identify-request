@@ -8,6 +8,8 @@ globalThis.Hooks = { once: (name, fn) => (hooks[name] = fn), on: (name, fn) => (
 globalThis.ui = { notifications: { info() {}, warn() {} } };
 const user = { isGM: false };
 globalThis.game = { user, users: { activeGM: { query: async (_, { uuid }) => asked.push(uuid) } } };
+const settings = {};
+globalThis.game.settings = { register: (_, key, data) => (settings[key] = data.default), get: (_, key) => settings[key] };
 class ItemDataModel {
   get magicAvailable() {
     return true;
@@ -83,4 +85,7 @@ test("an unidentified item on a player's character is dormant, for the GM too", 
     assert.deepEqual(state(true, true), { magic: true, effectsOff: false });
     assert.deepEqual(state(false, false), { magic: true, effectsOff: false });
   }
+  settings.dormant = false;
+  assert.deepEqual(state(false, true), { magic: true, effectsOff: false });
+  settings.dormant = true;
 });
